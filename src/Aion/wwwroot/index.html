@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AION · Local AI Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="mark" aria-hidden="true">A</div><div><strong>AION</strong><small>Developer Toolkit</small></div></div>
+    <nav aria-label="Workspace">
+      <button data-nav="chat" aria-current="page">Chats</button>
+      <button data-nav="notes">Knowledge</button>
+      <button data-nav="projects">Projects</button>
+      <button data-nav="toolkit">Developer tools</button>
+      <button data-nav="system">System & activity</button>
+    </nav>
+    <footer>M&amp;K Industries</footer>
+  </aside>
+  <main>
+    <header class="top"><div><p class="eyebrow">Community Edition</p><h1 id="page-title">Chats</h1></div><output id="connection">Checking Ollama…</output></header>
+    <div id="status" role="status" aria-live="polite"></div>
+    <section id="chat" class="view">
+      <aside class="card threads">
+        <div class="heading"><h2>Conversations</h2><button id="new-chat" type="button">New chat</button></div>
+        <div id="threads"></div>
+      </aside>
+      <div class="card conversation">
+        <form id="chat-form" autocomplete="off">
+          <div class="configuration">
+            <label>Model<select name="model" id="model" required></select></label>
+            <button type="button" id="reload-models">Reload models</button>
+            <label class="check"><input type="checkbox" name="cpu"> CPU only</label>
+            <label class="check"><input type="checkbox" name="useNotes"> Use approved notes</label>
+          </div>
+          <div id="transcript" aria-live="polite"></div>
+          <label for="prompt">Message</label>
+          <textarea id="prompt" name="text" rows="4" maxlength="8000" required placeholder="Ask a question or describe a development task…"></textarea>
+          <div class="actions">
+            <button class="primary" value="send">Send</button>
+            <button value="review">Review draft</button>
+            <button type="button" id="stop" disabled>Stop</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="notes" class="view" hidden>
+      <form class="card stack" id="note-form">
+        <h2>Approve a local note</h2>
+        <label>Title<input name="title" maxlength="140" required></label>
+        <label>Text<textarea name="text" rows="6" maxlength="12000" required></textarea></label>
+        <label class="check"><input name="confirmed" type="checkbox" required> I reviewed this note and want to save it.</label>
+        <button class="primary">Save approved note</button>
+      </form>
+      <div class="card"><h2>Saved notes</h2><div id="note-list"></div></div>
+    </section>
+    <section id="projects" class="view" hidden>
+      <form class="card stack" id="project-form">
+        <h2>Create a project</h2>
+        <label>Name<input name="name" maxlength="140" required></label>
+        <label>Goal<textarea name="goal" rows="4" maxlength="4000" required></textarea></label>
+        <button class="primary">Create project</button>
+      </form>
+      <div class="card"><h2>Projects and tasks</h2><div id="project-list"></div></div>
+      <form class="card stack" id="task-form">
+        <h2>Add a task</h2>
+        <label>Project<select name="projectId" required></select></label>
+        <label>Task<input name="text" maxlength="1000" required></label>
+        <button class="primary">Add task</button>
+      </form>
+    </section>
+    <section id="toolkit" class="view" hidden>
+      <form class="card stack" id="tool-form">
+        <h2>Inspect a local source file</h2>
+        <p>Inspect a source file you select. The report stays local and no commands run.</p>
+        <label>Source file<input name="file" type="file" required></label>
+        <button class="primary">Inspect</button>
+      </form>
+      <div class="card"><h2>Inspection report</h2><div id="report"></div></div>
+    </section>
+    <section id="system" class="view" hidden>
+      <div class="card"><h2>Host</h2><dl id="host-info"></dl><button id="reload-system" type="button">Refresh</button></div>
+      <div class="card"><h2>Local activity</h2><ol id="events"></ol></div>
+    </section>
+  </main>
+</body>
+</html>

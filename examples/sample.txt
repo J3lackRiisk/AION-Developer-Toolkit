@@ -1,0 +1,2 @@
+Example checkout for a local development project.
+TODO: Add a regression test for restart.

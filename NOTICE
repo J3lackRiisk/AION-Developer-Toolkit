@@ -1,0 +1,5 @@
+# Notice
+
+AION Developer Toolkit is developed by M&K Industries. Copyright © 2026 M&K Industries. The repository originally contained a MIT-licensed toolkit scaffold credited to J3lackRiisk. See the repository licence for its original copyright notice.
+
+This edition reuses the AION Core lexical relevance scorer in src/Aion/KontextRelevanz.cs. The community app does not bundle model weights, a model server, operating-system runtimes or private profiles. .NET and Ollama are installed independently and retain their own licences. Model licences depend on the weights chosen by the user.

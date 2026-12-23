@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+artifacts/
+.env
+.env.*
+!.env.example
+*.user
+*.db
+*.sqlite*
+workspace.json
+workspace.lock
+.vs/

@@ -1,0 +1,35 @@
+name: AION checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish for integration tests
+        run: dotnet publish src/Aion -c Release --self-contained false -o artifacts/app
+      - name: Unit checks
+        run: dotnet run --project tests/Aion.Tests -c Release
+      - name: Integration checks
+        run: node tests/integration.mjs artifacts/app
+      - name: Syntax, dependency and history checks
+        run: |
+          node --check src/Aion/wwwroot/app.js
+          dotnet list src/Aion package --vulnerable --include-transitive
+          node scripts/audit.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: aion-${{ matrix.os }}
+          path: artifacts/app/
