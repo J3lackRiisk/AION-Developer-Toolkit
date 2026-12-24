@@ -1,54 +1,58 @@
-# AION Developer Toolkit
+# AION Developer Toolkit · Community Edition
 
-[Deutsch](README.de.md) · [M&K Industries](https://mk-industries.eu) · [Installation](docs/INSTALL.md) · [Security](SECURITY.md)
+[Deutsch](README.de.md) · [Download 0.1.0](https://github.com/J3lackRiisk/AION-Developer-Toolkit/releases/tag/v0.1.0) · [Installation](docs/INSTALL.md) · [M&K Industries](https://mk-industries.eu)
 
-AION Community Edition is a local workspace for conversations with installed Ollama models, approved knowledge notes, project tasks and user-directed source inspection. It runs in a browser against a service bound to the local computer. Its main workflows do not require a separate online account.
-
-## Interface
+AION is an MIT-licensed workspace for using local AI in everyday development. It brings Ollama conversations, approved reference notes, project tasks and user-selected source inspection together in one browser interface. AION runs on your computer and uses the Ollama models you install yourself. You can try it without an M&K account.
 
 ![AION chat workspace](docs/screenshots/AION-Chats.jpg)
 
-[AION projects and tasks](docs/screenshots/AION-Projects.jpg)
-
-## Quick start
-
-1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Ollama](https://ollama.com/download).
-2. Start Ollama and install a chat-capable model that you are allowed to use. For example, run `ollama pull qwen2.5:3b`.
-3. Run `dotnet run --project src/Aion -c Release` in the repository. Open [AION on loopback](http://127.0.0.1:17433/).
-4. Select an installed model and send a message. The CPU checkbox requests zero GPU layers. Use **Stop** to cancel a generation in progress.
-
 ## What you can do
 
-| Area | Capability |
+| Workspace | Workflow |
 | --- | --- |
-| Chats | Choose an installed model, reload the list, open recent conversations, generate text or code drafts, request a critique and stop an active request. |
-| Knowledge | Review notes before saving and opt in to retrieving the most relevant local notes for a message. |
-| Projects | Create a project, add tasks and mark or reopen completed tasks. |
-| Developer tools | Inspect a selected local source file for line counts, long lines, TODO markers and likely merge markers. |
-| System | Display runtime architecture and available memory budget, inspect local activity and choose model execution mode. |
+| Chats | Switch between installed models, reopen a conversation, request a text or code draft and stop a generation. Use **Review draft** to request a critique of the text you provide. |
+| Knowledge | Save a note after reviewing its contents. Turn on **Use approved notes** for a chat when you want up to three relevant excerpts included. |
+| Projects | Create a project with a goal, record tasks and track completion. See the [project workspace](docs/screenshots/AION-Projects.jpg). |
+| Developer tools | Select a text file and inspect line counts, long lines, TODO markers and likely merge markers. The tool reads the submitted text and returns a report. |
+| System & activity | Check the process architecture, logical processor count, .NET memory budget and recent workspace events. |
 
-## Architecture
+AION suits tasks such as outlining a small feature, drafting documentation, comparing implementation options and keeping the resulting notes with your project. You can use the notes, project and inspection panels while Ollama is offline. Chat generation requires a running Ollama server and a chat-capable model.
+
+## Start here
+
+1. Download the [Windows x64 ZIP or portable ZIP](https://github.com/J3lackRiisk/AION-Developer-Toolkit/releases/tag/v0.1.0) and check the archive against the published SHA-256 sums.
+2. Install and start [Ollama](https://ollama.com/download). Choose a chat model that fits your hardware. The Windows test used `qwen2.5:3b`.
+3. Extract the archive. Run `Aion.exe` on Windows x64, or run `dotnet Aion.dll` with the .NET 10 ASP.NET Core Runtime for the portable build.
+4. Open [AION on this computer](http://127.0.0.1:17433/), select your chat model and send a message.
+
+Windows x64 was locally tested. Linux and macOS can run the portable package with a matching .NET runtime. Real Ollama testing on those systems is still open. Version 0.1.0 is a **pre-release**. See the [installation guide](docs/INSTALL.md) for running from source, choosing a model, using CPU mode, updating and protecting the workspace profile.
+
+## How AION works
 
 ```mermaid
 flowchart LR
-    Browser[Local browser] -->|Loopback HTTP| Service[.NET local service]
-    Service -->|Loopback model requests| Ollama[Ollama]
-    Service --> Store[Community profile]
-    Service --> Toolkit[Read-only text inspection]
+    Browser[Local browser] -->|Loopback HTTP| Kestrel[.NET service]
+    Kestrel -->|Selected model and chat context| Ollama[Local Ollama]
+    Kestrel --> Workspace[Community workspace]
+    Kestrel --> Inspector[Read-only text inspection]
 ```
 
-The app has no package dependencies beyond the .NET shared framework. Ollama is installed independently and owns model loading, GPU offload and model storage. AION discovers models through its local API. A recoverable HTTP 500 or 503 during generation triggers one CPU-mode retry. Model names are not tied to particular hardware. Start with a small quantised chat model if memory is limited. The displayed memory figure is the .NET runtime budget. Actual VRAM use and GPU compatibility depend on Ollama, model size and the installed driver.
+The .NET service serves the UI and API on IPv4 loopback. Ollama handles inference, downloads and GPU offload. AION can request CPU mode and make one CPU retry after HTTP 500 or 503 during generation. The Community profile stores conversations, approved notes, projects, tasks and activity separately from program files.
 
-## Development and security
+The note filter matches words locally. When you enable notes for a message, the selected excerpts are sent to the local model as context. Model output and draft critiques still need human review. See the [architecture and API guide](docs/DEVELOPMENT.md) for limits and data flow.
 
-- [Build, configuration and uninstall](docs/INSTALL.md)
-- [Architecture, API and extension interface](docs/DEVELOPMENT.md)
+## Documentation
+
+- [Installation, settings, backups and updates](docs/INSTALL.md)
+- [A complete example workflow](examples/WORKFLOW.md)
+- [Architecture, local API, extensions and tests](docs/DEVELOPMENT.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Known work](ROADMAP.md) and [change history](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
+- [Contributing](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md)
+- [Private security reporting](SECURITY.md)
+- [Changelog](CHANGELOG.md) and [roadmap](ROADMAP.md)
 
-AION performs no shell execution from the model. File inspection starts from a file selected by the user. Source text is processed for the report and is excluded from the activity log. Conversations, approved notes and tasks are stored in the separate Community profile. The profile uses OS file permissions and is not encrypted by AION.
+AION uses operating-system file permissions for its local workspace. It does not encrypt the workspace itself. The model cannot invoke a shell from AION. The bundled toolkit inspects only the text you select. See the [security policy](SECURITY.md) for the trust boundary.
 
-## Release and licence
+## Licence
 
-Developed by M&K Industries. Copyright © 2026 M&K Industries. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for scope and attribution. Ollama and model weights are distributed separately under their own terms.
+AION Community Edition is developed by M&K Industries and released under [MIT](LICENSE). See [NOTICE](NOTICE) for attribution and scope. Ollama and model weights are distributed separately under their own terms.

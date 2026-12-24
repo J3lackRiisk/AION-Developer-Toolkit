@@ -1,9 +1,9 @@
-## Change and reason
+## Change and reason / Änderung und Grund
 
-## Verification
+## Verification / Prüfschritte
 
-List the commands you ran, target platforms and remaining gaps.
+List test commands, platforms and remaining gaps. Nenne die Testbefehle, Plattformen und offenen Prüfungen.
 
-## Data and security
+## Data and security / Daten und Sicherheit
 
-Identify changes to file, model, network or permission boundaries.
+Describe any changes to file access, model requests, network use or permissions. Beschreibe Änderungen an Dateizugriff, Modellanfragen, Netzwerkzugriff oder Berechtigungen.

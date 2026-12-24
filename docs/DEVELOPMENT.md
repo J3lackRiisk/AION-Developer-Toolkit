@@ -1,6 +1,18 @@
-# Development
+# Architecture and development
 
-The web frontend uses standard HTML, CSS and JavaScript. Kestrel serves the frontend and API on a fixed loopback address. LocalStore uses one exclusive writer, atomic snapshots and a bounded activity list. The code creates a new Community profile on its first mutation. The existing lexical scorer matches up to three approved notes and only passes them to Ollama when the user requests it. Notes are excerpts, not model training data.
+[Deutsch](DEVELOPMENT.de.md) · [Project overview](../README.md)
+
+## Components and data flow
+
+The web frontend uses standard HTML, CSS and JavaScript. Kestrel serves the frontend and API on a fixed loopback address. LocalStore uses one exclusive writer, atomic snapshots and a bounded activity list. The code creates a new Community profile on its first mutation. The existing lexical scorer matches up to three approved notes and only passes them to Ollama when the user requests it. A chat includes up to four previous exchanges in that conversation and up to three approved note excerpts when requested. AION feeds those excerpts to the local model as context. The workspace holds up to 200 exchanges, 200 notes, 100 projects, 500 tasks and 100 activity entries.
+
+| Component | Responsibility |
+| --- | --- |
+| [Program.cs](../src/Aion/Program.cs) | Kestrel startup, request guards and API routes. |
+| [wwwroot](../src/Aion/wwwroot) | Browser interface in HTML, CSS and JavaScript. |
+| [Ollama.cs](../src/Aion/Ollama.cs) | Model discovery, chat and bounded CPU-mode retry. |
+| [LocalStore.cs](../src/Aion/LocalStore.cs) | Separate JSON workspace with an exclusive lock and atomic snapshots. |
+| [Toolkit.cs](../src/Aion/Toolkit.cs) | Read-only text inspection and the extension interface. |
 
 ## Local API
 
@@ -20,7 +32,7 @@ POST requests use JSON and require an Origin equal to the AION URL and X-AION-Re
 
 ## Inspection extensions
 
-ISourceInspector takes a filename and its text and returns a SourceReport. Implement that interface in a trusted source module and replace the registration in Program.cs, then rebuild. Extensions run in-process with the application's rights. There is no untrusted plugin loader. Keep inspectors deterministic and document their access to the supplied data.
+ISourceInspector takes a filename and its text and returns a SourceReport. Implement that interface in a trusted source module and replace the inspector instantiation in Program.cs, then rebuild. Extensions run in-process with the application's rights. There is no untrusted plugin loader. Keep inspectors deterministic and document their access to the supplied data.
 
 ## Verification
 

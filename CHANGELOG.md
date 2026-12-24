@@ -1,5 +1,11 @@
 # Changelog
 
+[Deutsch](CHANGELOG.de.md)
+
+## Unreleased
+
+- Expanded the German and English installation guides, API documentation, walkthrough, contribution guide and troubleshooting.
+
 ## 0.1.0 — Christmas Open Source Release 2026
 
 - Added a standalone loopback browser workspace for using local Ollama chat models.

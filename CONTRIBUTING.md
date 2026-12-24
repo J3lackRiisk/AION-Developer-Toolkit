@@ -1,5 +1,12 @@
-# Contributing
+# Contributing to AION
 
-Use a feature branch of the public repository. Describe the affected workflow and run the unit checks, isolated integration run and release audit before opening a PR. Document OS and model versions when reporting runtime behaviour. Add a focused regression check when changing security or persistence behaviour.
+[Deutsch](CONTRIBUTING.de.md) · [Roadmap](ROADMAP.md)
 
-Keep changes local-first. Use synthetic examples, keep credentials and private data out of history, and preserve model independence. Extensions must document side effects, dependencies and data handling. Do not add a package, browser permission or network service without an explicit explanation in the PR.
+Check the [issue tracker](https://github.com/J3lackRiisk/AION-Developer-Toolkit/issues) before opening a bug or feature request. Describe the affected workflow, the expected result and a small reproduction. Include the release, platform and Ollama model if generation is involved. Report suspected vulnerabilities through the [private security channel](SECURITY.md).
+
+1. Create a feature branch and keep the change focused on a verifiable workflow.
+2. Use synthetic input and a fresh local profile. Keep private data, credentials and model weights outside Git history.
+3. Run the [local checks](docs/DEVELOPMENT.md). Add a focused regression check when changing security or persistence behaviour.
+4. In the pull request, explain the change, how it affects data and permissions, and where you tested it. Update affected German and English guides together.
+
+Explain new dependencies, network destinations and browser permissions in the pull request. Document extension dependencies, side effects and data handling.

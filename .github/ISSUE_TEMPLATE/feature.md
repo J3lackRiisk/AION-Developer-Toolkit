@@ -1,13 +1,17 @@
 ---
-name: Feature request
-about: Suggest an improvement for the local workspace
+name: Feature request / Funktion vorschlagen
+about: Suggest an improvement for the local AION workspace
 labels: enhancement
 ---
 
-## Workflow
+## Use case / Anwendungsfall
 
-What are you trying to accomplish?
+What are you trying to accomplish? Was möchtest du erreichen?
 
-## Desired behaviour
+## Proposed behaviour / Gewünschtes Verhalten
 
-List any requirements for local data, OS support or interoperability.
+Describe a concrete workflow and an observable result. Beschreibe den Arbeitsablauf und sein überprüfbares Ergebnis.
+
+## Requirements / Anforderungen
+
+List relevant platforms, local data and interoperability needs. Nenne betroffene Plattformen und Anforderungen an Daten und Kompatibilität.
